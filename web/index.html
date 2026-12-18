@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3ECDD">
+  <meta name="description" content="Campus Closet — a small-batch student union merch drop. Browse the drop, build a demo bag and see your total in SGD.">
+  <title>Campus Closet — Good gear. Student prices.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#shop">Skip to the drop</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Campus Closet home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4v24M4.6 9.8l22.8 12.4M27.4 9.8L4.6 22.2" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>CAMPUS CLOSET</strong>
+          <small>STUDENT UNION GOODS</small>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <span class="drop-chip">DROP 01 · DEC 2026</span>
+        <a class="nav-link" href="#shop">THE DROP</a>
+        <button class="header-bag" id="headerBagBtn" type="button" aria-label="Open your bag">
+          <svg class="header-bag-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="header-bag-label">BAG</span>
+          <span class="count-badge" id="headerCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark" aria-hidden="true">✦</span> STUDENT UNION POP-UP · DROP 01</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-line">GOOD GEAR.</span>
+          <span class="hero-line hero-serif">student</span>
+          <span class="hero-line hero-last">PRICES.
+            <svg class="title-spark" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h1>
+        <p class="hero-lede">Small-batch campus essentials at student prices. Pick your piece, build your bag, and watch your total add up in Singapore dollars.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#shop">
+            Shop the drop
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <span class="hero-hint">3 pieces · prices in SGD</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Drop 01 price list">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <div class="price-board">
+          <div class="board-head">
+            <span>DROP 01 PRICE LIST</span>
+            <span>DEC '26</span>
+          </div>
+          <p class="board-title">SMALL BATCH.<br><em>Student priced.</em></p>
+          <ul class="board-list" id="boardList">
+            <li class="board-loading">Loading live stock…</li>
+          </ul>
+          <div class="board-foot">
+            <span>All prices in SGD</span>
+            <span>While stock lasts</span>
+          </div>
+        </div>
+
+        <div class="roundel" aria-hidden="true">
+          <svg viewBox="0 0 160 160">
+            <defs>
+              <path id="roundelPath" d="M80,80 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0"/>
+            </defs>
+            <circle cx="80" cy="80" r="76" fill="#FF6B3D" stroke="#171614" stroke-width="3"/>
+            <circle cx="80" cy="80" r="38" fill="#F3ECDD" stroke="#171614" stroke-width="3"/>
+            <text font-family="'Space Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="#171614">
+              <textPath href="#roundelPath">CAMPUS CLOSET • DROP 01 • STUDENT PRICES • </textPath>
+            </text>
+            <path d="M80 63v34M65.3 71.5l29.4 17M94.7 71.5l-29.4 17" fill="none" stroke="#FF6B3D" stroke-width="5.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group"><span>LOADING THE DROP</span></div>
+      </div>
+    </div>
+
+    <section class="shop shell" id="shop" aria-labelledby="shop-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>01 — THE DROP</p>
+          <h2 id="shop-title">Pick your piece.</h2>
+        </div>
+        <p class="section-note">Small-batch campus staples. Stock is shown on every card, and your bag updates as you go.</p>
+      </div>
+
+      <div class="shop-layout">
+        <div class="product-grid" id="productGrid" aria-live="off" aria-busy="true">
+          <div class="grid-state" role="status">Loading the drop…</div>
+        </div>
+
+        <aside class="bag-panel" id="bagPanel" aria-label="Shopping bag" tabindex="-1">
+          <div class="bag-head">
+            <div>
+              <p class="eyebrow">YOUR BAG</p>
+              <h2>Your bag <span class="count-bubble" id="desktopCount">0</span></h2>
+            </div>
+          </div>
+          <div class="cart-body" id="desktopCart"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--footer" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4v24M4.6 9.8l22.8 12.4M27.4 9.8L4.6 22.2" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <strong>CAMPUS CLOSET</strong>
+          <p>STUDENT UNION GOODS · DROP 01</p>
+        </div>
+      </div>
+      <p class="footer-note">Local demo storefront. No accounts, payments or checkout.</p>
+      <p class="footer-meta">SGD only · 2026</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" id="mobileBar">
+    <button class="mobile-bar-btn" id="openBagBtn" type="button" aria-haspopup="dialog" aria-controls="bagDialog" aria-label="View your bag">
+      <span class="mobile-bar-left">
+        <span class="mobile-bag-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="mobile-count" id="mobileCount">0</span>
+        </span>
+        <span class="mobile-bar-label">
+          <span class="mb-title">View bag</span>
+          <span class="mb-sub" id="mobileSub">0 items</span>
+        </span>
+      </span>
+      <span class="mobile-total" id="mobileTotal">S$0</span>
+    </button>
+  </div>
+
+  <dialog class="bag-dialog" id="bagDialog" aria-labelledby="sheetTitle">
+    <div class="sheet-inner">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="bag-head sheet-head">
+        <div>
+          <p class="eyebrow">YOUR BAG</p>
+          <h2 id="sheetTitle">Your bag <span class="count-bubble" id="sheetCount">0</span></h2>
+        </div>
+        <button class="sheet-close" id="closeBagBtn" type="button" aria-label="Close bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="cart-body sheet-body" id="sheetCart"></div>
+    </div>
+  </dialog>
+
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-expanded="false" aria-controls="chatPanel">
+    <span class="chat-launcher-dot" aria-hidden="true"></span>
+    <span class="chat-launcher-label">Ask stock</span>
+  </button>
+
+  <section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+    <header class="chat-head">
+      <div>
+        <p class="chat-eyebrow">CAMPUS CLOSET · LIVE STOCK</p>
+        <h2 id="chatTitle">Stock &amp; price desk</h2>
+      </div>
+      <button class="chat-close" id="chatCloseBtn" type="button" aria-label="Close stock and price chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0">
+      <div class="chat-msg chat-msg--assistant">
+        <span class="chat-msg-label">STOCK DESK</span>
+        <p>Ask me the price and stock of a Campus Closet item. I check the live store, not a guess.</p>
+      </div>
+    </div>
+    <div class="chat-status" id="chatStatus" role="status" aria-live="polite"></div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="chatInput">Ask about a product price or stock</label>
+      <input class="chat-input" id="chatInput" name="message" type="text" maxlength="2000" autocomplete="off" enterkeyhint="send" placeholder="Ask about a product…" aria-describedby="chatHint">
+      <button class="chat-send" id="chatSendBtn" type="submit">
+        <span id="chatSendLabel">Send</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+    <p class="chat-hint" id="chatHint">Live store data · signed-in shoppers only</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script type="module" src="chat.js"></script>
+</body>
+</html>

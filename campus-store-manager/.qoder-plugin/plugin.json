@@ -1,0 +1,15 @@
+{
+  "name": "campus-store-manager",
+  "displayName": "Campus Store Manager",
+  "version": "0.2.0",
+  "description": "Opens the private Campus Closet inventory admin page in your default browser so authorized staff can edit products and stock.",
+  "author": {
+    "name": "Campus Closet"
+  },
+  "keywords": [
+    "qoder-plugin",
+    "inventory",
+    "store",
+    "mcp-app"
+  ]
+}

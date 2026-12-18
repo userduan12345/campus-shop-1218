@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3ECDD">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Staff-only inventory admin for Campus Closet.">
+  <title>Inventory Admin — Campus Closet</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#adminMain">Skip to inventory admin</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Campus Closet storefront">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4v24M4.6 9.8l22.8 12.4M27.4 9.8L4.6 22.2" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>CAMPUS CLOSET</strong>
+          <small>INVENTORY ADMIN</small>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <span class="drop-chip">STAFF ONLY</span>
+        <span class="signed-badge" id="signedInBadge" hidden></span>
+        <a class="nav-link" href="/">VIEW STOREFRONT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main" id="adminMain">
+    <div class="shell">
+      <section class="auth-layout" id="authPanel" aria-labelledby="authTitle">
+        <div class="auth-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Staff access · private site</p>
+          <h1 class="admin-title" id="authTitle">Inventory <em>admin.</em></h1>
+          <p class="admin-lede">Edit product details and stock for the Campus Closet storefront. This private site handles Qoder sign-in in your browser; the staff token unlocks the server-authorized inventory tools.</p>
+          <ol class="admin-steps">
+            <li><span class="step-num" aria-hidden="true">1</span><span>Open this page from the private Campus Closet site and sign in with Qoder.</span></li>
+            <li><span class="step-num" aria-hidden="true">2</span><span>Enter the staff token configured for this site to unlock inventory editing.</span></li>
+            <li><span class="step-num" aria-hidden="true">3</span><span>Save product details or stock. The storefront refreshes automatically.</span></li>
+          </ol>
+          <p class="qoder-session" id="signedInText" hidden></p>
+        </div>
+
+        <div class="admin-card auth-card">
+          <p class="eyebrow">Staff verification</p>
+          <h2>Unlock editing</h2>
+          <p class="card-copy">Enter the staff token configured in Qoder Sites settings. Product data stays locked until the server verifies it.</p>
+          <form class="unlock-form" id="unlockForm" novalidate>
+            <div class="field">
+              <div class="field-label-row">
+                <label for="staffToken">Staff token</label>
+                <label class="show-token"><input type="checkbox" id="showToken"> Show</label>
+              </div>
+              <input id="staffToken" name="staffToken" type="password" placeholder="Enter staff token" autocomplete="off" spellcheck="false" required>
+            </div>
+            <p class="form-error" id="unlockError" role="alert"></p>
+            <button class="btn-primary admin-unlock-btn" id="unlockBtn" type="submit">
+              <span id="unlockBtnLabel">Unlock inventory</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+          <p class="security-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>The token stays in this tab's memory only. It is never stored, shown in the page, or included in the site's source files.</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="adminPanel" hidden aria-labelledby="adminTitle">
+        <div class="admin-toolbar">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Live inventory · staff unlocked</p>
+            <h1 class="admin-title" id="adminTitle">Manage <em>the drop.</em></h1>
+            <p class="admin-sub" id="adminSub">Loading inventory…</p>
+          </div>
+          <div class="admin-actions">
+            <button class="admin-btn" id="refreshBtn" type="button">Refresh</button>
+            <button class="admin-btn admin-btn-dark" id="lockBtn" type="button">Lock admin</button>
+          </div>
+        </div>
+
+        <div class="admin-stats" aria-label="Inventory summary">
+          <article class="admin-stat">
+            <span class="stat-label">Products</span>
+            <strong class="stat-value" id="statProducts">0</strong>
+            <span class="stat-note">in the catalog</span>
+          </article>
+          <article class="admin-stat">
+            <span class="stat-label">Units in stock</span>
+            <strong class="stat-value" id="statUnits">0</strong>
+            <span class="stat-note">across all products</span>
+          </article>
+          <article class="admin-stat">
+            <span class="stat-label">Sold out</span>
+            <strong class="stat-value" id="statSoldOut">0</strong>
+            <span class="stat-note" id="statLowNote">0 low stock</span>
+          </article>
+        </div>
+
+        <div class="admin-banner" id="globalBanner" role="status" hidden></div>
+
+        <div class="product-list" id="productList" aria-live="polite" aria-busy="true"></div>
+        <div class="admin-empty" id="emptyState" hidden>
+          <h2>No products found</h2>
+          <p>The shared inventory has no product records yet.</p>
+          <button class="admin-btn" type="button" id="emptyRefreshBtn">Refresh inventory</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--footer" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4v24M4.6 9.8l22.8 12.4M27.4 9.8L4.6 22.2" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <strong>CAMPUS CLOSET</strong>
+          <p>STAFF INVENTORY ADMIN</p>
+        </div>
+      </div>
+      <p class="footer-note">Private site · server-verified staff access · shared Qoder Sites database</p>
+      <p class="footer-meta">SGD only · 2026</p>
+    </div>
+  </footer>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

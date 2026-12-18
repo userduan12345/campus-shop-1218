@@ -1,0 +1,21 @@
+# Local Qoder Sites binding and publication snapshot
+.Campus Closet.qoder.site
+*.qoder.site
+
+# Build and archive outputs
+*.zip
+
+# Preview captures and local artifacts
+preview/
+.DS_Store
+
+# Duplicate root-level copies of the deployed web root
+/index.html
+/app.js
+/chat.js
+/styles.css
+/assets/
+
+# Dependencies and logs
+node_modules/
+*.log
